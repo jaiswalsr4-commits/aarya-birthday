@@ -38,7 +38,7 @@ nav a.on,nav a:hover{color:var(--rose)}
 @keyframes pg{from{opacity:0;transform:translateY(30px) scale(.98);filter:blur(6px)}}
 .title{font-size:clamp(2.4rem,7vw,4.2rem);color:var(--rose);text-align:center;margin-bottom:.4rem}
 .sub{text-align:center;font-style:italic;margin-bottom:2.2rem;color:#43283a}
-.card{background:#ffffffe8;text-align:center;border-radius:22px;padding:1.8rem 1.4rem;box-shadow:0 10px 40px #c9a6e833;margin-bottom:2rem;backdrop-filter:blur(6px)}
+.card{background:#ffffffe8;border-radius:22px;padding:1.8rem 1.4rem;box-shadow:0 10px 40px #c9a6e833;margin-bottom:2rem;backdrop-filter:blur(6px)}
 .card h3{font-family:'Great Vibes';font-weight:400;font-size:2.1rem;color:var(--rose);margin-bottom:.8rem;text-align:center}
 /* floating fx */
 #fx{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
@@ -77,10 +77,10 @@ nav a.on,nav a:hover{color:var(--rose)}
 #show img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s}
 #show img.on{opacity:1}
 #showcap{position:absolute;bottom:0;left:0;right:0;padding:.7rem;background:linear-gradient(transparent,#0007);color:#fff;text-align:center;font-family:'Caveat';font-size:1.4rem}
-.tl{max-width:640px;margin:auto;text-align:center}
-.tl div{margin-bottom:1.8rem;padding-bottom:1.4rem;border-bottom:1px dashed #e9b4c3}.tl div:last-child{border:0}
-.tl div:before{content:'♥';display:block;font-size:1.5rem;color:var(--rose)}
-.tl b{color:var(--rose);font-size:1.3rem}
+.tl{position:relative;padding-left:2rem;border-left:3px dashed var(--rose);margin-left:.6rem}
+.tl div{margin-bottom:1.6rem;position:relative}
+.tl div:before{content:'♥';position:absolute;left:-2.75rem;top:0;color:var(--rose);background:var(--cream);border-radius:50%;width:1.6rem;text-align:center}
+.tl b{color:var(--rose)}
 .lil{list-style:none}
 .lil li{padding:.7rem 1rem;margin:.6rem 0;background:#fdeef2;border-radius:12px;font-family:'Caveat';font-size:1.45rem}
 .lil li:before{content:'✿ ';color:var(--rose)}
@@ -97,14 +97,14 @@ nav a.on,nav a:hover{color:var(--rose)}
 .pcard small{display:block;font-family:'Cormorant Garamond';font-size:.9rem;color:var(--ink);margin-top:.3rem}
 #md{position:fixed;inset:0;background:#2b1a2299;z-index:80;display:none;place-items:center;padding:1rem}
 #md.on{display:grid}
-.paper{text-align:center;color:#43283a;background:#fffdf7 repeating-linear-gradient(transparent 0 33px,#f0d9de 34px);max-width:520px;width:100%;max-height:85vh;overflow:auto;padding:2rem;border-radius:6px;font-family:'Caveat';font-size:1.6rem;line-height:34px;white-space:pre-line;animation:pg .6s;position:relative}
+.paper{color:#43283a;background:#fffdf7 repeating-linear-gradient(transparent 0 33px,#f0d9de 34px);max-width:520px;width:100%;max-height:85vh;overflow:auto;padding:2rem;border-radius:6px;font-family:'Caveat';font-size:1.6rem;line-height:34px;white-space:pre-line;animation:pg .6s;position:relative}
 .paper h4{font-family:'Great Vibes';font-weight:400;font-size:2.4rem;color:var(--rose);line-height:1.2;margin-bottom:.6rem}
 .paper .x{position:absolute;top:.4rem;right:.8rem;background:none;font-size:1.8rem;color:var(--rose)}
-.letter{text-align:center}.letter p{margin:0 auto 1.1rem;font-size:1.3rem;line-height:1.7;max-width:660px}
+.letter p{margin-bottom:1rem;font-size:1.2rem;line-height:1.7}
 .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
 .note{text-align:center;background:#fff7c9;padding:1rem;font-family:'Caveat';font-size:1.4rem;transform:rotate(var(--rot));box-shadow:2px 6px 14px #0002}
-.loves{list-style:none;text-align:center;max-width:520px;margin:auto}
-.loves li{padding:.5rem 0;border-bottom:1px dotted #e9b4c3}
+.loves{columns:2 240px;list-style:none}
+.loves li{padding:.4rem 0;break-inside:avoid}
 .loves li:before{content:'💗 '}
 .one{font-family:'Great Vibes';font-size:clamp(1.8rem,5vw,2.8rem);text-align:center;color:var(--rose);line-height:1.4}
 /* player */
@@ -116,12 +116,14 @@ nav a.on,nav a:hover{color:var(--rose)}
 .ctr button{background:var(--blush);width:46px;height:46px;border-radius:50%;font-size:1.2rem;margin:.3rem;color:var(--rose)}
 #bar{width:100%;accent-color:var(--rose)}
 .songs{list-style:none;margin-top:1rem}
-.songs li{text-align:center;padding:.6rem 1rem;border-radius:10px;cursor:pointer}
+.songs li{padding:.6rem 1rem;border-radius:10px;cursor:pointer}
 .songs li.on,.songs li:hover{background:#fdeef2}
 .hint{font-family:'Caveat';font-size:1.3rem;color:var(--rose);text-align:center;margin:.6rem 0}
-.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),280px));gap:1.4rem;justify-content:center}
 .vgrid figure{background:#fff;padding:10px 10px 14px;border-radius:14px;box-shadow:0 8px 24px #d9738f2e}
-.vgrid video,.vph{width:100%;aspect-ratio:16/10;border-radius:10px;background:#f3e3ea;object-fit:cover;display:grid;place-items:center;text-align:center;font-size:1rem;padding:1rem}
+.vgrid figure{margin:0;min-width:0;overflow:hidden}
+.vgrid video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:9/16;max-height:65vh;object-fit:contain;background:#1b1118;border-radius:10px}
+.vph{width:100%;aspect-ratio:9/16;max-height:65vh;border-radius:10px;background:#f3e3ea;display:grid;place-items:center;text-align:center;font-size:1rem;padding:1rem}
 .vgrid figcaption{font-family:'Caveat';font-size:1.35rem;text-align:center;margin-top:.5rem}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem}
 .fv{background:linear-gradient(135deg,#fff,#f1e8fb);border-radius:16px;padding:1rem;text-align:center;box-shadow:0 6px 18px #c9a6e833;transition:.3s}
@@ -247,7 +249,7 @@ footer{text-align:center;padding:2rem;font-size:.95rem;opacity:.7}
       <button class="btn" id="relight" style="margin-top:.8rem">Light the candles again</button>
     </div>
     <button class="btn" id="secret" style="margin:1.5rem 0">A Secret Message For You</button><br><span class="hint">Tap the button to open a hidden letter</span><br>
-    <div id="hidden" class="card letter" style="max-width:700px;margin:auto"><h3>Just For You</h3><div id="final"></div></div>
+    <div id="hidden" class="card letter" style="max-width:700px;margin:auto;text-align:left"><h3>Just For You</h3><div id="final"></div></div>
     <p style="margin-top:2rem"><button class="btn" id="theend">Turn the Last Page 📖</button></p>
   </div>
   <div class="end" id="end"><div><h2 id="close"></h2><p class="hand" style="font-size:1.8rem;margin-top:1.5rem">— <span data-me></span></p><p style="margin-top:1.5rem"><a class="btn" style="text-decoration:none;display:inline-block" href="#home" id="again">Read it all again ♥</a></p></div></div>
@@ -278,26 +280,26 @@ const C = {
   msg: "I hope this little world makes you smile the way you make me smile.",
   welcome: "Welcome, Aarruu. I built this little world with my own hands, one small piece at a time, so that on your seventeenth birthday you would have something that is only yours.",
   envelope: "Seventeen suits you. Come in and read what my heart has been trying to say.",
-  // POLAROID WALL: 9 photos in assets/photos/ named 01.jpeg to 09.jpeg. Missing files show a soft placeholder.
+  // POLAROID WALL: 9 photos in assets/photos/ named 01.jpg to 09.jpg. Missing files show a soft placeholder.
   photos: [
-    {src:"assets/photos/01.jpeg", cap:"My favourite person, in my favourite picture"},
-    {src:"assets/photos/02.jpeg", cap:"Your smile is where my heart goes to rest"},
-    {src:"assets/photos/03.jpeg", cap:"Some people are poetry, and you are my favourite verse"},
-    {src:"assets/photos/04.jpeg", cap:"Calm like the ocean, and just as deep"},
-    {src:"assets/photos/05.jpeg", cap:"In a world full of noise, you are my quiet peace"},
-    {src:"assets/photos/06.jpeg", cap:"I fall for you a little more in every photo"},
-    {src:"assets/photos/07.jpeg", cap:"Aarruu, you are the sweetest chapter of my story"},
-    {src:"assets/photos/08.jpeg", cap:"Wherever you are, that is where my heart is"},
-    {src:"assets/photos/09.jpeg", cap:"Forever is a long time, and I want it with you"}
+    {src:"assets/photos/01.jpg", cap:"My favourite person, in my favourite picture"},
+    {src:"assets/photos/02.jpg", cap:"Your smile is where my heart goes to rest"},
+    {src:"assets/photos/03.jpg", cap:"Some people are poetry, and you are my favourite verse"},
+    {src:"assets/photos/04.jpg", cap:"Calm like the ocean, and just as deep"},
+    {src:"assets/photos/05.jpg", cap:"In a world full of noise, you are my quiet peace"},
+    {src:"assets/photos/06.jpg", cap:"I fall for you a little more in every photo"},
+    {src:"assets/photos/07.jpg", cap:"Aarruu, you are the sweetest chapter of my story"},
+    {src:"assets/photos/08.jpg", cap:"Wherever you are, that is where my heart is"},
+    {src:"assets/photos/09.jpg", cap:"Forever is a long time, and I want it with you"}
   ],
-  // SLIDESHOW: 6 different photos in assets/slideshow/ named 1.jpeg to 6.jpeg.
+  // SLIDESHOW: 6 different photos in assets/slideshow/ named 1.jpg to 6.jpg.
   slides: [
-    {src:"assets/slideshow/1.jpeg", cap:"Every moment with you becomes a memory"},
-    {src:"assets/slideshow/2.jpeg", cap:"You are my today and all my tomorrows"},
-    {src:"assets/slideshow/3.jpeg", cap:"Distance cannot dim a love this bright"},
-    {src:"assets/slideshow/4.jpeg", cap:"My heart knew you before my mind did"},
-    {src:"assets/slideshow/5.jpeg", cap:"Together, even when we are apart"},
-    {src:"assets/slideshow/6.jpeg", cap:"You are the best thing that ever happened to me"}
+    {src:"assets/slideshow/1.jpg", cap:"Every moment with you becomes a memory"},
+    {src:"assets/slideshow/2.jpg", cap:"You are my today and all my tomorrows"},
+    {src:"assets/slideshow/3.jpg", cap:"Distance cannot dim a love this bright"},
+    {src:"assets/slideshow/4.jpg", cap:"My heart knew you before my mind did"},
+    {src:"assets/slideshow/5.jpg", cap:"Together, even when we are apart"},
+    {src:"assets/slideshow/6.jpg", cap:"You are the best thing that ever happened to me"}
   ],
   // Put clips in assets/videos/ and name them clip1.mp4 to clip6.mp4
   videos: [
@@ -366,14 +368,14 @@ const C = {
     "How easy it is to be myself with you"
   ],
   one: "If I could tell you just one thing, it would be this: you are my favourite person, today and every day after.",
-  // Put your recordings in assets/music/ (song1.mp3 to song6.mp3) and six more different photos of you two as song covers in assets/covers/ (1.jpeg to 6.jpeg)
+  // Put your recordings in assets/music/ (song1.mp3 to song6.mp3) and six more different photos of you two as song covers in assets/covers/ (1.jpg to 6.jpg)
   songs: [
-    {title:"Sapna Jahan", artist:"Sonu Nigam, Neeti Mohan", desc:"Your favourite. I will sing this one for you in my own voice, and I hope it makes you smile.", src:"assets/music/song1.mp3", cover:"assets/covers/1.jpeg", embed:""},
-    {title:"Javeda Zindagi", artist:"Shilpa Rao", desc:"Another song you love, so I had to sing it for you too. Every time I hear it, I think of you.", src:"assets/music/song2.mp3", cover:"assets/covers/2.jpeg", embed:""},
-    {title:"Phir Kabhi", artist:"Arijit Singh", desc:"A little cricket in my heart, a lot of you in it. This one is for every time you say you will cheer for me.", src:"assets/music/song3.mp3", cover:"assets/covers/3.jpeg", embed:""},
-    {title:"Tum Hi Ho", artist:"Arijit Singh", desc:"Simple and honest, because that is how I feel about you. It is always you.", src:"assets/music/song4.mp3", cover:"assets/covers/4.jpeg", embed:""},
-    {title:"Kabira", artist:"Arijit Singh, Harshdeep Kaur", desc:"For the days when the distance feels long and I just want you to know I am still right here.", src:"assets/music/song5.mp3", cover:"assets/covers/5.jpeg", embed:""},
-    {title:"Raabta", artist:"Arijit Singh", desc:"Some connections do not need an explanation. Ours is one of them.", src:"assets/music/song6.mp3", cover:"assets/covers/6.jpeg", embed:""}
+    {title:"Sapna Jahan", artist:"Sonu Nigam, Neeti Mohan", desc:"Your favourite. I will sing this one for you in my own voice, and I hope it makes you smile.", src:"assets/music/song1.mp3", cover:"assets/covers/1.jpg", embed:""},
+    {title:"Javeda Zindagi", artist:"Shilpa Rao", desc:"Another song you love, so I had to sing it for you too. Every time I hear it, I think of you.", src:"assets/music/song2.mp3", cover:"assets/covers/2.jpg", embed:""},
+    {title:"Phir Kabhi", artist:"Arijit Singh", desc:"A little cricket in my heart, a lot of you in it. This one is for every time you say you will cheer for me.", src:"assets/music/song3.mp3", cover:"assets/covers/3.jpg", embed:""},
+    {title:"Tum Hi Ho", artist:"Arijit Singh", desc:"Simple and honest, because that is how I feel about you. It is always you.", src:"assets/music/song4.mp3", cover:"assets/covers/4.jpg", embed:""},
+    {title:"Kabira", artist:"Arijit Singh, Harshdeep Kaur", desc:"For the days when the distance feels long and I just want you to know I am still right here.", src:"assets/music/song5.mp3", cover:"assets/covers/5.jpg", embed:""},
+    {title:"Raabta", artist:"Arijit Singh", desc:"Some connections do not need an explanation. Ours is one of them.", src:"assets/music/song6.mp3", cover:"assets/covers/6.jpg", embed:""}
   ],
   final: [
     "Aarruu, if you have reached this page, it means you have walked through every little corner of this world. I hope you felt, even for a moment, how much love is inside it.",
@@ -434,7 +436,7 @@ let si=0;const sims=()=>$$('#show img');
 function slide(){const a=sims();if(!a.length)return;const order=[...a].reverse();order[si].classList.remove('on');si=(si+1)%order.length;order[si].classList.add('on');$('#showcap').textContent=C.slides[si].cap}
 $('#showcap').textContent=C.slides[0].cap;setInterval(()=>{if(location.hash==='#memories')slide()},3500);
 $('#vids').innerHTML=C.videos.map(v=>`<div class="vid"><video controls playsinline preload="metadata" src="${v.src}"></video><p>${v.cap}</p></div>`).join('');
-$('#tl').innerHTML=C.timeline.map(t=>`<div><b>${t.d}</b><br><strong>${t.t}</strong><br>${t.x}</div>`).join('');
+$('#tl').innerHTML=C.timeline.map(t=>`<div><b>${t.d}</b> · <strong>${t.t}</strong><br>${t.x}</div>`).join('');
 $('#lil').innerHTML=C.little.map(t=>`<li>${t}</li>`).join('');
 $('#faves').innerHTML=C.faves.map(f=>`<div class="fv"><span>${f.i}</span><small>${f.k}</small><b>${f.v}</b></div>`).join('');
 $('#vids').innerHTML=C.videos.map((v,i)=>`<figure><video src="${v.src}" controls playsinline preload="metadata" onerror="this.outerHTML='<div class=vph>Add clip${i+1}.mp4 to assets/videos</div>'"></video><figcaption>${v.cap}</figcaption></figure>`).join('');
